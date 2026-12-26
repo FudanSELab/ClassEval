@@ -15,6 +15,23 @@ python evaluation.py --source_file_name model_output --eval_data ClassEval_data 
 
 Our nucleus sampling encompasses 5 samples. During the evaluation, we restrict our scope to the results of pass@1, pass@3, and pass@5. If there's a need to generate a different sample size, it necessitates adjustments `cal_metrics_pass_at_k(model_list, k, n)` in the `evaluation.py` code, where k represents the 'k' in pass@k and n stands for the sample count.
 
+### Multiple completions
+
+Use a flat list of strings in `predict`, one per complete class attempt.
+This example shows five candidates for a fictional task with `--greedy 0`.
+
+```json
+[{"task_id": "Demo", "predict": [
+  "class Demo: x = 1", "class Demo: x = 2", "class Demo: x = 3",
+  "class Demo: x = 4", "class Demo: x = 5"
+]}]
+```
+
+For `--greedy 1`, use a list with one string. The flag selects metric settings
+and does not unpack nested lists. Use the generator's final post-processed
+output. Flattening intermediate class snapshots or separate method fragments
+would count steps as independent attempts.
+
 ## Output
 
 The evaluation results are systematically cataloged in the `output/result` directory:

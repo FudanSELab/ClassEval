@@ -112,7 +112,14 @@ class AutoTest:
 
         for item in data:
             code_list[item['task_id']] = []
-            for predict in item['predict']:
+            predictions = item.get('predict')
+            if not isinstance(predictions, list):
+                raise ValueError(f"{item['task_id']}: predict must be a list of code strings")
+            for index, predict in enumerate(predictions):
+                if not isinstance(predict, str):
+                    raise ValueError(
+                        f"{item['task_id']}: predict[{index}] must be a code string for one class attempt"
+                    )
                 predict = self.extract_code(predict, file_path)
                 predict = self.add_static_statement(predict)
                 predict = '\n'.join(self.eval_data[item['task_id']]['import_statement']) + '\n' + predict
